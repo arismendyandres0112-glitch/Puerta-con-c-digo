@@ -1,7 +1,6 @@
 # Puerta-con-c-digo
 const readline = require("readline");
 
-// Configuración (puedes cambiar estos valores)
 const CODIGO = "4729";
 const MAX_INTENTOS = 3;
 const SEGUNDOS_BLOQUEO = 30;
@@ -12,7 +11,7 @@ const rl = readline.createInterface({
 });
 
 let intentos = 0;
-let bloqueadoHasta = 0; // momento en que termina el bloqueo
+let bloqueadoHasta = 0; 
 
 console.log("🚪 La puerta está cerrada.");
 console.log("Ingresa el código de 4 dígitos y presiona Enter:");
@@ -40,7 +39,6 @@ rl.on("line", (entrada) => {
     return;
   }
 
-  // Se acabaron los intentos: bloquear
   intentos = 0;
   bloqueadoHasta = ahora + SEGUNDOS_BLOQUEO * 1000;
   console.log(`🔒 Demasiados intentos. Bloqueado por ${SEGUNDOS_BLOQUEO} segundos.`);
